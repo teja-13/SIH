@@ -1,0 +1,54 @@
+{
+    "project": "QuantumScan",
+    "segmentation": {
+        "model": "KiTS19 3D U-Net",
+        "format": "TorchScript",
+        "input": [
+            1,
+            1,
+            32,
+            128,
+            128
+        ],
+        "output": [
+            1,
+            3,
+            32,
+            128,
+            128
+        ],
+        "classes": {
+            "0": "background",
+            "1": "kidney",
+            "2": "tumor"
+        }
+    },
+    "feature_pipeline": {
+        "original_features": 8204,
+        "selectkbest_features": 500,
+        "rfecv_features": 500,
+        "bqphy_features": 192
+    },
+    "feature_extraction": {
+        "slice_size": [
+            224,
+            224
+        ],
+        "resnet_features": 2048,
+        "glcm_features": 72,
+        "hog_features": 6084,
+        "total_features": 8204
+    },
+    "classifier": {
+        "model": "SVM",
+        "kernel": "rbf",
+        "C": 1.0,
+        "gamma": "scale",
+        "probability": true,
+        "threshold": 0.9500000000000001
+    },
+    "classification": {
+        "0": "NON-MALIGNANT",
+        "1": "MALIGNANT"
+    }
+}

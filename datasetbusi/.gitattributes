@@ -1,0 +1,2 @@
+*.ipynb filter=lfs diff=lfs merge=lfs -text
+Dataset_BUSI_with_GT/**/*.png filter=lfs diff=lfs merge=lfs -text

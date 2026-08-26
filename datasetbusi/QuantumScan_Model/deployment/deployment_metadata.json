@@ -1,0 +1,35 @@
+{
+    "project": "QuantumScan",
+    "task": "Binary breast cancer classification",
+    "feature_extraction": {
+        "ResNet50": 2048,
+        "HOG": 6084,
+        "GLCM": 72,
+        "Fused": 8204
+    },
+    "feature_selection": {
+        "method": "RFE",
+        "SelectKBest": 200,
+        "RFECV_minimum": 120,
+        "final_features": 30
+    },
+    "classifier": "Random Forest",
+    "classifier_parameters": {
+        "n_estimators": 300,
+        "random_state": 42,
+        "class_weight": "balanced"
+    },
+    "samples": 1312,
+    "classes": {
+        "benign": 0,
+        "malignant": 1
+    },
+    "cv_performance": {
+        "accuracy": "0.8880 \u00b1 0.0183",
+        "precision": "0.8285 \u00b1 0.0460",
+        "recall": "0.8243 \u00b1 0.0206",
+        "specificity": "0.9181 \u00b1 0.0268",
+        "f1": "0.8257 \u00b1 0.0238",
+        "roc_auc": "0.9503 \u00b1 0.0086"
+    }
+}

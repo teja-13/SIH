@@ -1,0 +1,27 @@
+# Virtual environment
+lung_gpu/
+venv/
+.venv/
+
+# Dataset
+The IQ-OTHNCCD lung cancer dataset/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# HuggingFace/cache
+.cache/
+
+# Results
+results/
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
+# Original lung model
+models/lung_efficientnet/

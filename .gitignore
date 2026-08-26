@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+uploads/
+*.db
+frontend/node_modules/
+frontend/dist/
+.env
+.env.*
+!.env.example
+.vscode/
+!.vscode/extensions.json
+*.log
