@@ -1,6 +1,6 @@
 # QuantumScan AI - Cancer Image Diagnostics Platform
 
-Unified Multi-Modal AI Medical Platform for high-throughput diagnostic evaluations across **Lung CT**, **Brain MRI**, **Kidney CT**, and **Breast Ultrasound** medical scans.
+Unified Multi-Modal AI Medical Platform for high-throughput diagnostic evaluations across **Lung CT**, **Brain MRI**, **Kidney CT**, **Breast Ultrasound**, and **Liver CT** medical scans.
 
 ## Verified Model Map
 
@@ -10,8 +10,9 @@ Unified Multi-Modal AI Medical Platform for high-throughput diagnostic evaluatio
 | Brain | ResNet-50 features -> selected 240 -> BQPhy 34 -> Random Forest | glioma, meningioma, notumor, pituitary | Requires LFS artifacts |
 | Kidney | 8204 fused features -> BQPhy RBF SVM; optional KiTS19 3D U-Net overlay | non-malignant, malignant | Requires LFS artifacts |
 | Breast | CLAHE grayscale -> ResNet-50/HOG/GLCM -> scaler/RFE -> Random Forest | benign, malignant | Available |
+| Liver | LiTS CT normalization -> 2D U-Net slice segmentation -> 61-voxel threshold | non-malignant, malignant | Available |
 
-The backend routes `lung`, `brain`, `kidney`, and `breast` to these services. The frontend sends scans only to the backend; it never loads model files directly. The implemented services accept 2D image files (`.png`, `.jpg`, `.jpeg`, `.bmp`, `.tif`, `.tiff`).
+The backend routes `lung`, `brain`, `kidney`, `breast`, and `liver` to these services. The frontend sends scans only to the backend; it never loads model files directly. Lung, brain, kidney, and breast services accept 2D image files (`.png`, `.jpg`, `.jpeg`, `.bmp`, `.tif`, `.tiff`). Liver accepts 3D NIfTI CT files (`.nii`, `.nii.gz`).
 
 Brain and kidney model files in this checkout are Git LFS pointer files, not downloaded weights. After installing Git LFS, fetch the objects before using those modules:
 

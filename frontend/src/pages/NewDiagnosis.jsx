@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Activity, Brain, Heart, Stethoscope, Upload, AlertCircle, CheckCircle, Loader2, User, FileText, Cpu, ShieldCheck } from 'lucide-react';
+import { Activity, Brain, Heart, Stethoscope, ScanLine, Upload, AlertCircle, CheckCircle, Loader2, User, FileText, Cpu, ShieldCheck } from 'lucide-react';
 import { submitDiagnosis } from '../services/api';
 
 export default function NewDiagnosis({ initialCancerType = 'lung', onDiagnosisComplete }) {
@@ -17,9 +17,10 @@ export default function NewDiagnosis({ initialCancerType = 'lung', onDiagnosisCo
 
   const cancerModules = [
     { id: 'lung', title: 'Lung CT Scan Engine', icon: Activity, color: '#06b6d4', format: '.png, .jpg, .jpeg, .bmp, .tif, .tiff', engine: 'EfficientNet-B0' },
-    { id: 'brain', title: 'Brain MRI Diagnostic', icon: Brain, color: '#8b5cf6', format: '.jpg, .png, .jpeg', engine: 'Hybrid ResNet' },
+    { id: 'brain', title: 'Brain MRI Diagnostic', icon: Brain, color: '#8b5cf6', format: '.jpg, .png, .jpeg, .bmp, .tif, .tiff', engine: 'Hybrid ResNet' },
     { id: 'kidney', title: 'Kidney CT Engine', icon: Heart, color: '#10b981', format: '.png, .jpg, .jpeg, .bmp, .tif, .tiff', engine: 'BQPhy RBF SVM' },
-    { id: 'breast', title: 'BUSI Breast Ultrasound Engine', icon: Stethoscope, color: '#ec4899', format: '.png, .jpg, .jpeg, .bmp, .tif, .tiff', engine: 'QuantumScan RF + RFE' }
+    { id: 'breast', title: 'BUSI Breast Ultrasound Engine', icon: Stethoscope, color: '#ec4899', format: '.png, .jpg, .jpeg, .bmp, .tif, .tiff', engine: 'QuantumScan RF + RFE' },
+    { id: 'liver', title: 'LiTS Liver CT Engine', icon: ScanLine, color: '#f59e0b', format: '.nii, .nii.gz', engine: '2D U-Net Segmentation' }
   ];
 
   const currentModule = cancerModules.find(m => m.id === cancerType) || cancerModules[0];
@@ -347,7 +348,7 @@ export default function NewDiagnosis({ initialCancerType = 'lung', onDiagnosisCo
                 <div>
                   <Upload size={38} color={currentModule.color} style={{ marginBottom: '0.75rem' }} />
                   <div style={{ fontWeight: 700, fontSize: '0.95rem', marginBottom: '0.35rem' }}>
-                    Drag & drop an image file here
+                    Drag & drop {cancerType === 'liver' ? 'a NIfTI CT scan' : 'an image file'} here
                   </div>
                   <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                     Supported: <strong style={{ color: '#fff' }}>{currentModule.format}</strong>

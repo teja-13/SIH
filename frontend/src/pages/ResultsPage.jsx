@@ -160,7 +160,7 @@ export default function ResultsPage({ diagnosis, onNewAnalysis, onBackToHistory 
       {diagnosis.visualization_url && (
         <div className="glass-panel" style={{ padding: '1.75rem', marginBottom: '2rem' }}>
           <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Layers size={18} color="#10b981" /> 3D U-Net Segmentation & Clinical Visualization Overlay
+            <Layers size={18} color="#10b981" /> Segmentation & Clinical Visualization Overlay
           </h3>
 
           <div style={{ textAlign: 'center', backgroundColor: '#000', borderRadius: '12px', padding: '1rem', border: '1px solid var(--border-color)' }}>

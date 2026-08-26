@@ -1,5 +1,5 @@
 import React from 'react';
-import { Activity, Brain, Heart, Stethoscope, ArrowRight, Sparkles, Shield, Cpu, Zap, Layers } from 'lucide-react';
+import { Activity, Brain, Heart, Stethoscope, ScanLine, ArrowRight, Sparkles, Shield, Cpu, Zap, Layers } from 'lucide-react';
 
 export default function LandingPage({ onSelectModule }) {
   const modules = [
@@ -31,7 +31,7 @@ export default function LandingPage({ onSelectModule }) {
       subtitle: '3D Volumetric Segmentation',
       icon: Heart,
       color: '#10b981',
-      model: '3D Volumetric U-Net',
+      model: 'KiTS19 3D U-Net + SVM',
       classes: ['Non-Malignant', 'Malignant'],
       input: 'Abdominal CT Scan',
       desc: '3D U-Net volumetric region-of-interest segmentation and feature classifier for renal tissue evaluation.'
@@ -46,13 +46,24 @@ export default function LandingPage({ onSelectModule }) {
       classes: ['Benign', 'Malignant'],
       input: 'Breast Ultrasound Scan',
       desc: 'The BUSI ultrasound dataset powers a contrast-enhanced ResNet, HOG, GLCM, and RFE classification pipeline.'
+    },
+    {
+      id: 'liver',
+      title: 'LiTS Liver Engine',
+      subtitle: 'CT Tumor Segmentation',
+      icon: ScanLine,
+      color: '#f59e0b',
+      model: '2D U-Net Segmentation',
+      classes: ['Non-Malignant', 'Malignant'],
+      input: '3D Liver CT (.nii)',
+      desc: 'LiTS-trained slice segmentation identifies liver and tumor regions across a complete NIfTI CT volume.'
     }
   ];
 
   const stats = [
-    { label: 'Neural Pipelines Active', value: '4 ML Engines', icon: Cpu, color: '#38bdf8' },
+    { label: 'Neural Pipelines Active', value: '5 ML Engines', icon: Cpu, color: '#38bdf8' },
     { label: 'Volumetric Segmentation', value: '3D U-Net Architecture', icon: Layers, color: '#10b981' },
-    { label: 'Supported Scans', value: 'PNG • JPG • BMP • TIFF', icon: Shield, color: '#8b5cf6' },
+    { label: 'Supported Scans', value: 'Images • NIfTI CT', icon: Shield, color: '#8b5cf6' },
     { label: 'Inference Latency', value: '< 1.2s Real-Time', icon: Zap, color: '#f59e0b' },
   ];
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Activity, Brain, Heart, Stethoscope, Users, FileText, ArrowUpRight, Clock, Search } from 'lucide-react';
+import { Activity, Brain, Heart, Stethoscope, ScanLine, Users, FileText, ArrowUpRight, Clock, Search } from 'lucide-react';
 import { getDiagnosisHistory, getPatients } from '../services/api';
 
 export default function Dashboard({ onSelectModule, onViewDiagnosis }) {
@@ -34,6 +34,7 @@ export default function Dashboard({ onSelectModule, onViewDiagnosis }) {
     brain: history.filter(h => h.cancer_type === 'brain').length,
     kidney: history.filter(h => h.cancer_type === 'kidney').length,
     breast: history.filter(h => h.cancer_type === 'breast').length,
+    liver: history.filter(h => h.cancer_type === 'liver').length,
   };
 
   const getModuleColor = (type) => {
@@ -116,7 +117,8 @@ export default function Dashboard({ onSelectModule, onViewDiagnosis }) {
           { id: 'lung', name: 'Lung CT Scan', icon: Activity, color: '#06b6d4', desc: 'Pulmonary nodule detection' },
           { id: 'brain', name: 'Brain MRI Scan', icon: Brain, color: '#8b5cf6', desc: 'Multi-class tumor classification' },
           { id: 'kidney', name: 'Kidney CT Scan', icon: Heart, color: '#10b981', desc: '3D U-Net ROI segmentation' },
-          { id: 'breast', name: 'BUSI Breast Ultrasound', icon: Stethoscope, color: '#ec4899', desc: 'BUSI lesion classification' }
+          { id: 'breast', name: 'BUSI Breast Ultrasound', icon: Stethoscope, color: '#ec4899', desc: 'BUSI lesion classification' },
+          { id: 'liver', name: 'LiTS Liver CT', icon: ScanLine, color: '#f59e0b', desc: 'NIfTI tumor segmentation' }
         ].map((mod) => {
           const IconC = mod.icon;
           return (

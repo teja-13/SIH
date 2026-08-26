@@ -26,7 +26,7 @@ class DiagnosisDB(Base):
 
     id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
     patient_id = Column(String, ForeignKey("patients.id"), nullable=False)
-    cancer_type = Column(String, nullable=False)  # lung, brain, kidney, breast
+    cancer_type = Column(String, nullable=False)  # lung, brain, kidney, breast, liver
     uploaded_file = Column(String, nullable=False)
     prediction = Column(String, nullable=False)
     confidence = Column(Float, nullable=True)

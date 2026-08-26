@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+sqlalchemy
+python-multipart
+torch
+torchvision
+opencv-python
+scikit-image
+matplotlib
+nibabel
+joblib
+numpy
+pillow

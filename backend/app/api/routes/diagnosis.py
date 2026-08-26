@@ -10,7 +10,8 @@ from app.services.model_router import predict, InvalidCancerTypeError, ModelUnav
 
 router = APIRouter(prefix="/api/diagnosis", tags=["Diagnosis"])
 
-ALLOWED_EXTENSIONS = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff"}
+IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff"}
+ALLOWED_EXTENSIONS = IMAGE_EXTENSIONS | {".nii", ".gz"}
 
 
 @router.post("/predict", response_model=DiagnosisResponse)
@@ -26,10 +27,13 @@ async def create_diagnosis(
     # Validate medical scan file
     filename = medical_scan.filename or "uploaded_scan"
     ext = os.path.splitext(filename)[1].lower()
-    if ext not in ALLOWED_EXTENSIONS:
+    is_liver_scan = cancer_type.lower().strip() == "liver"
+    has_nifti_extension = filename.lower().endswith((".nii", ".nii.gz"))
+    if (is_liver_scan and not has_nifti_extension) or (not is_liver_scan and ext not in IMAGE_EXTENSIONS):
         raise HTTPException(
             status_code=400,
-            detail=f"Unsupported file format '{ext}'. Supported formats: {', '.join(ALLOWED_EXTENSIONS)}"
+            detail="Liver analysis requires a .nii or .nii.gz scan." if is_liver_scan else
+            f"Unsupported file format '{ext}'. Supported formats: {', '.join(sorted(IMAGE_EXTENSIONS))}"
         )
 
     # Validate breast cancer module gender restriction
