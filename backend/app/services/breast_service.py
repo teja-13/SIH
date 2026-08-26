@@ -94,6 +94,8 @@ def predict_breast(image_path: str):
         "model_used": "QuantumScan CLAHE-ResNet50-HOG-GLCM + RFE + Random Forest",
         "details": {
             "class_probabilities": class_probs,
+            "dataset": "BUSI (Breast Ultrasound Images)",
+            "classifier": "QuantumScan Random Forest",
             "preprocessing": "Grayscale -> CLAHE -> Gaussian Blur -> Morph Open",
             "extracted_features": 8204,
             "selected_features": selected_features.shape[1]

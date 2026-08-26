@@ -47,7 +47,7 @@ export default function Dashboard({ onSelectModule, onViewDiagnosis }) {
   };
 
   return (
-    <div style={{ padding: '2rem 1rem', maxWidth: '1280px', margin: '0 auto' }}>
+    <div className="page-shell dashboard-shell" style={{ padding: '2rem 1rem', maxWidth: '1280px', margin: '0 auto' }}>
       {/* Page Title */}
       <div style={{ marginBottom: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
@@ -63,7 +63,7 @@ export default function Dashboard({ onSelectModule, onViewDiagnosis }) {
       </div>
 
       {/* Stat Cards Row */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '2.5rem' }}>
+      <div className="stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '2.5rem' }}>
         <div className="glass-panel" style={{ padding: '1.5rem' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
             <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem', fontWeight: 600 }}>TOTAL EVALUATIONS</span>
@@ -111,12 +111,12 @@ export default function Dashboard({ onSelectModule, onViewDiagnosis }) {
 
       {/* Quick Launch Cards */}
       <h2 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '1rem' }}>Launch Cancer Diagnostic Module</h2>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem', marginBottom: '2.5rem' }}>
+      <div className="quick-launch-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem', marginBottom: '2.5rem' }}>
         {[
           { id: 'lung', name: 'Lung CT Scan', icon: Activity, color: '#06b6d4', desc: 'Pulmonary nodule detection' },
           { id: 'brain', name: 'Brain MRI Scan', icon: Brain, color: '#8b5cf6', desc: 'Multi-class tumor classification' },
           { id: 'kidney', name: 'Kidney CT Scan', icon: Heart, color: '#10b981', desc: '3D U-Net ROI segmentation' },
-          { id: 'breast', name: 'Breast Ultrasound', icon: Stethoscope, color: '#ec4899', desc: 'Ultrasound lesion profiling' }
+          { id: 'breast', name: 'BUSI Breast Ultrasound', icon: Stethoscope, color: '#ec4899', desc: 'BUSI lesion classification' }
         ].map((mod) => {
           const IconC = mod.icon;
           return (

@@ -38,29 +38,29 @@ export default function LandingPage({ onSelectModule }) {
     },
     {
       id: 'breast',
-      title: 'Breast Sonogram Engine',
-      subtitle: 'Ultrasound Lesion Profiling',
+      title: 'BUSI Breast Engine',
+      subtitle: 'Breast Ultrasound Lesion Profiling',
       icon: Stethoscope,
       color: '#ec4899',
-      model: 'Enhanced ResNet Classifier',
+      model: 'QuantumScan RF + RFE',
       classes: ['Benign', 'Malignant'],
       input: 'Breast Ultrasound Scan',
-      desc: 'Contrast-enhanced feature extraction and neural network classifier for ultrasound tissue profiling.'
+      desc: 'The BUSI ultrasound dataset powers a contrast-enhanced ResNet, HOG, GLCM, and RFE classification pipeline.'
     }
   ];
 
   const stats = [
     { label: 'Neural Pipelines Active', value: '4 ML Engines', icon: Cpu, color: '#38bdf8' },
     { label: 'Volumetric Segmentation', value: '3D U-Net Architecture', icon: Layers, color: '#10b981' },
-    { label: 'Supported Scans', value: 'DICOM • NIfTI • PNG', icon: Shield, color: '#8b5cf6' },
+    { label: 'Supported Scans', value: 'PNG • JPG • BMP • TIFF', icon: Shield, color: '#8b5cf6' },
     { label: 'Inference Latency', value: '< 1.2s Real-Time', icon: Zap, color: '#f59e0b' },
   ];
 
   return (
-    <div style={{ padding: '2.5rem 0', maxWidth: '1320px', margin: '0 auto' }}>
+    <div className="page-shell landing-shell" style={{ padding: '2.5rem 0', maxWidth: '1320px', margin: '0 auto' }}>
       {/* Hero Header */}
       <div style={{ textAlign: 'center', marginBottom: '3.5rem', padding: '2rem 1rem' }}>
-        <div style={{
+        <div className="metrics-grid" style={{
           display: 'inline-flex',
           alignItems: 'center',
           gap: '0.5rem',
@@ -146,7 +146,7 @@ export default function LandingPage({ onSelectModule }) {
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '1.5rem' }}>
+        <div className="module-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '1.5rem' }}>
           {modules.map((m) => {
             const IconComp = m.icon;
             return (

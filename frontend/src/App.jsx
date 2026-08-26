@@ -27,10 +27,10 @@ export default function App() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--bg-primary)' }}>
+    <div className="app-shell" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--bg-primary)' }}>
       <Navbar activePage={activePage} setActivePage={setActivePage} />
 
-      <main style={{ flex: 1 }}>
+      <main className="app-main" style={{ flex: 1 }}>
         {activePage === 'landing' && (
           <LandingPage onSelectModule={handleSelectModule} />
         )}
@@ -63,7 +63,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer style={{
+      <footer className="app-footer" style={{
         borderTop: '1px solid var(--border-color)',
         padding: '1.5rem',
         textAlign: 'center',

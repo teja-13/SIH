@@ -19,7 +19,7 @@ export default function NewDiagnosis({ initialCancerType = 'lung', onDiagnosisCo
     { id: 'lung', title: 'Lung CT Scan Engine', icon: Activity, color: '#06b6d4', format: '.png, .jpg, .jpeg, .bmp, .tif, .tiff', engine: 'EfficientNet-B0' },
     { id: 'brain', title: 'Brain MRI Diagnostic', icon: Brain, color: '#8b5cf6', format: '.jpg, .png, .jpeg', engine: 'Hybrid ResNet' },
     { id: 'kidney', title: 'Kidney CT Engine', icon: Heart, color: '#10b981', format: '.png, .jpg, .jpeg, .bmp, .tif, .tiff', engine: 'BQPhy RBF SVM' },
-    { id: 'breast', title: 'Breast Ultrasound Engine', icon: Stethoscope, color: '#ec4899', format: '.png, .jpg, .jpeg, .bmp, .tif, .tiff', engine: 'QuantumScan Random Forest' }
+    { id: 'breast', title: 'BUSI Breast Ultrasound Engine', icon: Stethoscope, color: '#ec4899', format: '.png, .jpg, .jpeg, .bmp, .tif, .tiff', engine: 'QuantumScan RF + RFE' }
   ];
 
   const currentModule = cancerModules.find(m => m.id === cancerType) || cancerModules[0];
@@ -91,7 +91,7 @@ export default function NewDiagnosis({ initialCancerType = 'lung', onDiagnosisCo
   };
 
   return (
-    <div style={{ padding: '2rem 1rem', maxWidth: '1180px', margin: '0 auto' }}>
+    <div className="page-shell diagnosis-shell" style={{ padding: '2rem 1rem', maxWidth: '1180px', margin: '0 auto' }}>
       {/* Top Header */}
       <div style={{ marginBottom: '1.75rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
@@ -118,7 +118,7 @@ export default function NewDiagnosis({ initialCancerType = 'lung', onDiagnosisCo
       </div>
 
       {/* Module Selection Tabs */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.85rem', marginBottom: '2rem' }}>
+      <div className="module-tabs" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.85rem', marginBottom: '2rem' }}>
         {cancerModules.map((mod) => {
           const IconC = mod.icon;
           const isSelected = cancerType === mod.id;
@@ -182,7 +182,7 @@ export default function NewDiagnosis({ initialCancerType = 'lung', onDiagnosisCo
 
       {/* Production Form Layout */}
       <form onSubmit={handleSubmit}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.75rem', marginBottom: '2rem' }}>
+        <div className="diagnosis-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.75rem', marginBottom: '2rem' }}>
           
           {/* Left Panel: Patient Demographics */}
           <div className="glass-panel" style={{ padding: '1.75rem' }}>

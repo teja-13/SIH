@@ -35,6 +35,12 @@
 
 body {
   background-color: var(--bg-primary);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    radial-gradient(circle at 15% 0%, rgba(6, 182, 212, 0.12), transparent 34rem),
+    radial-gradient(circle at 90% 100%, rgba(236, 72, 153, 0.08), transparent 30rem);
+  background-size: 42px 42px, 42px 42px, auto, auto;
   color: var(--text-primary);
   font-family: var(--font-sans);
   min-height: 100vh;
@@ -170,5 +176,117 @@ select option {
   background-color: #0f172a;
   color: #f8fafc;
   padding: 0.75rem 1rem;
+}
+
+.app-main {
+  width: 100%;
+}
+
+.page-shell {
+  width: 100%;
+}
+
+.top-nav {
+  width: 100%;
+}
+
+.app-footer {
+  background: rgba(7, 10, 18, 0.55);
+}
+
+@media (max-width: 900px) {
+  .top-nav {
+    height: auto !important;
+    min-height: 70px;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem !important;
+  }
+
+  .top-nav nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    overflow-x: auto;
+    padding-bottom: 0.15rem;
+  }
+
+  .top-nav nav button {
+    white-space: nowrap;
+  }
+
+  .landing-shell {
+    padding-top: 1.25rem !important;
+  }
+
+  .landing-shell h1 {
+    font-size: clamp(2.2rem, 8vw, 3.5rem) !important;
+  }
+
+  .diagnosis-grid,
+  .results-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .module-tabs {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .top-nav > div:first-child {
+    flex: 1;
+  }
+
+  .top-nav > div:last-child {
+    gap: 0.35rem !important;
+  }
+
+  .top-nav > div:last-child > div {
+    padding: 0.35rem !important;
+  }
+
+  .top-nav > div:last-child > div span {
+    display: none;
+  }
+
+  .top-nav nav {
+    justify-content: flex-start;
+  }
+
+  .module-tabs {
+    gap: 0.55rem !important;
+  }
+
+  .module-tabs > div {
+    padding: 0.75rem !important;
+  }
+
+  .module-tabs > div > div:last-child {
+    min-width: 0;
+  }
+
+  .module-tabs > div > div:last-child > div:first-child {
+    font-size: 0.75rem !important;
+    overflow-wrap: anywhere;
+  }
+
+  .diagnosis-shell,
+  .dashboard-shell,
+  .results-shell {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+
+  .diagnosis-shell h1,
+  .dashboard-shell h1 {
+    font-size: 1.75rem !important;
+  }
+
+  .diagnosis-shell form > div:last-child button,
+  .results-shell button {
+    width: 100%;
+    justify-content: center;
+  }
 }
 

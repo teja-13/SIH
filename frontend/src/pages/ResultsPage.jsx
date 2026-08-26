@@ -19,7 +19,7 @@ export default function ResultsPage({ diagnosis, onNewAnalysis, onBackToHistory 
   };
 
   return (
-    <div style={{ padding: '2rem 1rem', maxWidth: '1000px', margin: '0 auto' }}>
+    <div className="page-shell results-shell" style={{ padding: '2rem 1rem', maxWidth: '1000px', margin: '0 auto' }}>
       {/* Back Button Header */}
       <div style={{ marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <button className="btn-secondary" onClick={onBackToHistory}>
@@ -90,7 +90,7 @@ export default function ResultsPage({ diagnosis, onNewAnalysis, onBackToHistory 
       </div>
 
       {/* Grid: Patient Info & Detailed Class Probabilities */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginBottom: '2rem' }}>
+      <div className="results-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginBottom: '2rem' }}>
         {/* Patient Details */}
         <div className="glass-panel" style={{ padding: '1.75rem' }}>
           <h3 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -149,6 +149,7 @@ export default function ResultsPage({ diagnosis, onNewAnalysis, onBackToHistory 
           ) : (
             <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
               <div>Model: {diagnosis.model_used}</div>
+              {diagnosis.details?.dataset && <div style={{ marginTop: '0.5rem' }}>Dataset: {diagnosis.details.dataset}</div>}
               <div style={{ marginTop: '0.5rem' }}>Status: Evaluation verified without secondary probability array.</div>
             </div>
           )}

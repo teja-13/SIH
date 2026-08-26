@@ -30,7 +30,7 @@ export default function Navbar({ activePage, setActivePage }) {
     : 0;
 
   return (
-    <header style={{
+    <header className="top-nav" style={{
       height: '70px',
       borderBottom: '1px solid var(--border-color)',
       background: 'rgba(11, 15, 25, 0.85)',
